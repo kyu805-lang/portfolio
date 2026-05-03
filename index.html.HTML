@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CX 포트폴리오 | 김용운 (Yongun Kim)</title>
+
+  <!-- Reveal.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{
+      --navy:#12203D;
+      --navy-soft:#1E335F;
+
+      --bg:#F3F6FF;
+      --surface:#FFFFFF;
+      --surface-2:#F8FAFF;
+
+      --text:#0F172A;
+      --muted:#64748B;
+
+      --blue:#2D5BFF;
+      --blue-soft:#E9EFFF;
+
+      --green:#16A34A;
+      --green-soft:#E9FBEF;
+
+      --amber:#F59E0B;
+      --amber-soft:#FFF6E6;
+
+      --red:#E11D48;
+      --red-soft:#FFE8EE;
+
+      --border:#E7ECF6;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+    }
+
+    body{
+      background: radial-gradient(1200px 800px at 20% 0%, #ffffff 0%, var(--bg) 60%, #EEF2FF 100%);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+    }
+
+    .reveal{ font-size: 22px; }
+    .reveal .slides{ text-align: left; }
+
+    .slide-wrap{
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 38px 46px;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-wrap::before{
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      width:100%;
+      height:7px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 60%, #6EE7FF 100%);
+      opacity: 0.95;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      background: rgba(45,91,255,0.08);
+      border: 1px solid rgba(45,91,255,0.18);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    .badge.alt{
+      background: rgba(18,32,61,0.06);
+      border: 1px solid rgba(18,32,61,0.14);
+    }
+
+    .badge-dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--blue);
+      box-shadow: 0 0 0 4px rgba(45,91,255,0.15);
+    }
+
+    h1,h2,h3{
+      color: var(--navy);
+      margin: 0 0 10px 0;
+      line-height: 1.18;
+      letter-spacing: -0.35px;
+    }
+
+    h1{ font-size: 46px; }
+    h2{ font-size: 34px; }
+    h3{ font-size: 22px; }
+
+    .subtitle{
+      font-size: 18px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    .subtitle .en{
+      font-weight: 800;
+      color: var(--navy-soft);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card{
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 18px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.05);
+    }
+
+    .card-title{
+      font-weight: 900;
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .card ul{
+      margin: 0;
+      padding-left: 18px;
+      color: #111827;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* KPI Cards with Icons */
+    .kpi-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .kpi{
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 16px 16px;
+      box-shadow: 0 12px 28px rgba(15,23,42,0.06);
+      position: relative;
+      overflow:hidden;
+    }
+
+    .kpi::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity: 0.92;
+      background: var(--blue-soft);
+      z-index:0;
+    }
+
+    .kpi.green::before{ background: var(--green-soft); }
+    .kpi.amber::before{ background: var(--amber-soft); }
+    .kpi.red::before{ background: var(--red-soft); }
+
+    .kpi > *{ position: relative; z-index: 1; }
+
+    .kpi-top{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-icon{
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(18,32,61,0.08);
+      border: 1px solid rgba(18,32,61,0.12);
+    }
+
+    .kpi-icon svg{
+      width: 20px;
+      height: 20px;
+      stroke: var(--navy);
+      stroke-width: 2.2;
+      fill: none;
+      opacity: 0.95;
+    }
+
+    .kpi-label{
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .kpi-value{
+      font-size: 26px;
+      font-weight: 950;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+
+    .danger{ color: var(--red); font-weight: 950; }
+
+    .kpi-desc{
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .framework{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      align-items:center;
+    }
+
+    .step{
+      flex: 1 1 auto;
+      min-width: 140px;
+      border-radius: 999px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: rgba(45,91,255,0.08);
+      font-weight: 900;
+      color: var(--navy);
+      text-align:center;
+      font-size: 15px;
+    }
+
+    .arrow{
+      align-self:center;
+      color: var(--muted);
+      font-weight: 950;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .case-layout{
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .pill{
+      display:inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 950;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      background: rgba(18,32,61,0.06);
+    }
+
+    .pill.red{ background: var(--red-soft); color: var(--red); border-color: rgba(225,29,72,0.20); }
+    .pill.blue{ background: var(--blue-soft); color: var(--blue); border-color: rgba(45,91,255,0.22); }
+    .pill.green{ background: var(--green-soft); color: var(--green); border-color: rgba(22,163,74,0.22); }
+    .pill.amber{ background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.26); }
+
+    .metric-box{
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(45,91,255,0.08) 0%, rgba(45,91,255,0.03) 100%);
+      box-shadow: 0 12px 28px rgba(15,23,42,0.06);
+    }
+
+    .metric-box.red{
+      background: linear-gradient(180deg, rgba(225,29,72,0.10) 0%, rgba(225,29,72,0.04) 100%);
+    }
+
+    .metric-box.green{
+      background: linear-gradient(180deg, rgba(22,163,74,0.10) 0%, rgba(22,163,74,0.04) 100%);
+    }
+
+    .metric-box.amber{
+      background: linear-gradient(180deg, rgba(245,158,11,0.14) 0%, rgba(245,158,11,0.06) 100%);
+    }
+
+    .metric-title{
+      font-size: 14px;
+      font-weight: 950;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value{
+      font-size: 32px;
+      font-weight: 950;
+      color: var(--navy);
+    }
+
+    .metric-sub{
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 750;
+    }
+
+    .quote{
+      border-left: 5px solid var(--blue);
+      padding: 12px 14px;
+      background: rgba(45,91,255,0.06);
+      border-radius: 12px;
+      margin-top: 14px;
+      color: #111827;
+      font-weight: 850;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .footer-note{
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .closing{
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(45,91,255,0.20);
+      background: linear-gradient(135deg, rgba(18,32,61,0.10) 0%, rgba(45,91,255,0.10) 55%, rgba(110,231,255,0.12) 100%);
+      font-weight: 950;
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.55;
+      box-shadow: 0 14px 32px rgba(15,23,42,0.06);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(45,91,255,0.10);
+      border: 1px solid rgba(45,91,255,0.22);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 14px;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(45,91,255,0.14);
+    }
+
+    .btn .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--blue);
+      box-shadow: 0 0 0 4px rgba(45,91,255,0.15);
+    }
+
+    /* Chart */
+    .chart-wrap{
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--border);
+      height: 270px;
+    }
+
+    canvas{
+      width: 100% !important;
+      height: 240px !important;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 900px){
+      .slide-wrap{
+        padding: 26px 22px;
+      }
+      .grid{
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid{
+        grid-template-columns: 1fr;
+      }
+      .case-layout{
+        grid-template-columns: 1fr;
+      }
+      h1{ font-size: 34px; }
+      h2{ font-size: 26px; }
+    }
+
+    /* ===== PDF Print Optimization (Reveal.js) ===== */
+    @media print {
+      html, body {
+        width: 100% !important;
+        height: 100% !important;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+
+      .reveal {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .reveal .slides {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+      }
+
+      .reveal .slides section {
+        position: relative !important;
+        transform: none !important;
+        opacity: 1 !important;
+        display: block !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-after: page;
+        break-inside: avoid;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .slide-wrap {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        background: #fff !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .kpi, .card, .metric-box{
+        box-shadow: none !important;
+      }
+
+      /* Reveal UI 제거 */
+      .reveal .progress,
+      .reveal .controls,
+      .reveal .slide-number{
+        display: none !important;
+      }
+
+      /* 배경 상단 바 제거 */
+      .slide-wrap::before{
+        display: none !important;
+      }
+
+      /* 프린트 시 색상 유지 */
+      *{
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    @page{
+      size: A4 landscape;
+      margin: 10mm;
+    }
+  </style>
+</head>
+
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- Slide 1 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> CX Portfolio</div>
+          <div class="badge alt">KCD | Cashnote</div>
+        </div>
+
+        <h1>CX 포트폴리오</h1>
+        <h2 style="margin-top:6px;">김용운 <span style="font-size:20px;color:var(--muted);font-weight:900;">(Yongun Kim)</span></h2>
+
+        <div class="subtitle">
+          <span class="en">CX Consultant</span> | VOC 분석 · 운영 효율화 · 고객 이탈 방지 · 리스크 대응<br/>
+          재직기간: 2024.05.29 ~ 현재
+        </div>
+
+        <div class="closing" style="margin-top:22px;">
+          상담 운영을 넘어, VOC 기반 개선과 운영 효율화를 실행하는 CX 컨설턴트입니다.
+        </div>
+
+        <div class="footer-note">
+          ⓒ Portfolio by Yongun Kim
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 01. Profile Summary</div>
+        </div>
+
+        <h2>CX Consultant | 운영 효율화 & VOC 기반 개선 실행</h2>
+        <div class="subtitle">
+          고객 문의를 단순 처리하는 수준을 넘어, 반복 문의 원인을 분석하고 VOC를 구조화하여<br/>
+          운영 개선과 서비스 품질 개선까지 연결했습니다.
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-title">핵심 활동</div>
+            <ul>
+              <li>VOC 분석 → 개선안 도출 → 실행/반영 → 성과 검증</li>
+              <li>페인포인트로 인해 이탈 가능성이 높은 금융 서비스의 운영 안정화에 기여한 경험</li>
+              <li>Zendesk 기반 지식자산화 및 생산성 평준화 수행</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">업무 키워드</div>
+            <ul>
+              <li>프로세스 개선 (OB 감소 / FCR 개선)</li>
+              <li>해지방어 체계 구축 (Retention)</li>
+              <li>민원 및 개인정보 리스크 대응</li>
+              <li>운영 효율화 및 비용 절감</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote">
+          CX를 비용이 발생하는 조직이 아닌, 운영 효율과 서비스 성장에 기여하는 개선 조직으로 만드는 것이 목표입니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 02. Career Overview</div>
+        </div>
+
+        <h2>한국신용데이터(KCD) | 캐시노트 앱 CX Consultant</h2>
+        <div class="subtitle">
+          캐시노트 앱 서비스 전반 CX 운영 및 카드결제(금융) 서비스 VOC 기반 개선 수행
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-title">주요 담당업무</div>
+            <ul>
+              <li>캐시노트 앱 인바운드/게시판 상담 운영</li>
+              <li>카드결제(금융) 서비스 VOC 분석 및 CX 리포트 발행</li>
+              <li>상담 프로세스 개선 및 운영 효율화 프로젝트 수행</li>
+              <li>Zendesk 매크로/FAQ/스크립트 정비 및 온보딩 자산화</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">운영 리스크 관리</div>
+            <ul>
+              <li>마케팅 수신거부 및 개인정보 리스크 대응</li>
+              <li>기관 민원 및 강성 민원 소명 대응</li>
+              <li>해지방어 스크립트 및 운영 체계 구축</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          Tool: Zendesk | FAQ·Macro·Script 운영 | VOC 리포트 발행 및 협업
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 03. 2025 Key Achievements</div>
+        </div>
+
+        <h2>2025년 핵심 성과 (Key Metrics)</h2>
+        <div class="subtitle">
+          운영 효율·이탈 방지·리스크 대응 관점에서 고객경험 개선을 성과로 증명했습니다.
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi red">
+            <div class="kpi-top">
+              <p class="kpi-label">OB 요청 감소</p>
+
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 7l7 7 4-4 7 7"></path>
+                  <path d="M21 21h-6v-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-value"><span class="danger">69.3%</span> (▼228건)</div>
+            <div class="kpi-desc">보완서류 프로세스 개선</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-top">
+              <p class="kpi-label">생산성 평준화</p>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 19h16"></path>
+                  <path d="M6 17V9"></path>
+                  <path d="M12 17V5"></path>
+                  <path d="M18 17v-7"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="kpi-value">편차 2.5% 이내</div>
+            <div class="kpi-desc">Zendesk 기반 운영 자산화</div>
+          </div>
+
+          <div class="kpi amber">
+            <div class="kpi-top">
+              <p class="kpi-label">해지방어 활동</p>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2l8 4v6c0 5-3.5 9.5-8 10-4.5-.5-8-5-8-10V6l8-4z"></path>
+                  <path d="M9 12l2 2 4-5"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="kpi-value">207.9% 증가</div>
+            <div class="kpi-desc">55건 → 204건</div>
+          </div>
+
+          <div class="kpi green">
+            <div class="kpi-top">
+              <p class="kpi-label">FCR 개선</p>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 4h16v12H4z"></path>
+                  <path d="M8 20h8"></path>
+                  <path d="M12 16v4"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="kpi-value">50% → 70%</div>
+            <div class="kpi-desc">앱–POS 연동 가이드 개선</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-top">
+              <p class="kpi-label">민원/리스크 대응</p>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2l9 4v6c0 6-4 10-9 12-5-2-9-6-9-12V6l9-4z"></path>
+                  <path d="M12 8v4"></path>
+                  <path d="M12 16h.01"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="kpi-value">726건 / 0건</div>
+            <div class="kpi-desc">기관 민원 대응 / 재민원 0건</div>
+          </div>
+
+          <div class="kpi red">
+            <div class="kpi-top">
+              <p class="kpi-label">비용 절감</p>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 1v22"></path>
+                  <path d="M17 5H9.5a3.5 3.5 0 000 7H14a3.5 3.5 0 010 7H6"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="kpi-value"><span class="danger">18.1%</span> 절감</div>
+            <div class="kpi-desc">CS목적 상품권 지급 비용 ▼254,600원</div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          * 주요 수치는 2025년 성과 리뷰 및 카드결제 VOC 리포트 기반입니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 04. Work Approach</div>
+        </div>
+
+        <h2>CX를 “운영”이 아닌 “개선 시스템(System)”으로 만드는 방식</h2>
+        <div class="subtitle">
+          VOC를 데이터화하여 페인포인트를 도출하고, 개선 실행 및 성과 검증까지 연결하는 업무 흐름으로 운영했습니다.
+        </div>
+
+        <div class="framework">
+          <div class="step">VOC 수집</div>
+          <div class="arrow">→</div>
+          <div class="step">원인 구조화</div>
+          <div class="arrow">→</div>
+          <div class="step">개선안 제안</div>
+          <div class="arrow">→</div>
+          <div class="step">운영 반영</div>
+          <div class="arrow">→</div>
+          <div class="step">성과 검증</div>
+        </div>
+
+        <div class="grid" style="margin-top:18px;">
+          <div class="card">
+            <div class="card-title">업무 원칙</div>
+            <ul>
+              <li>반복되는 문의는 원인을 제거하여 해결하기</li>
+              <li>개선 전/후 데이터 변동으로 유효성 검증</li>
+              <li>리포트/스크립트/가이드로 자산화</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">성과 연결 방식</div>
+            <ul>
+              <li>OB 감소 → 운영 리소스 확보 및 응대율 KPI 방어</li>
+              <li>FCR 상승 → self-serve 강화 및 비용 절감</li>
+              <li>해지방어 → 이탈 방지 및 매출 방어</li>
+              <li>리스크 대응 → 민원/개인정보 사고 예방</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 05. Case Study #1</div>
+          <div class="pill red">OB 감소</div>
+        </div>
+
+        <h2>카드결제 보완서류 프로세스 개선</h2>
+        <div class="subtitle">보완 안내 개선 및 프로세스 정립을 통해 OB 요청을 크게 감소시켰습니다.</div>
+
+        <div class="case-layout">
+          <div class="card">
+            <div class="card-title">Problem</div>
+            <ul>
+              <li>보완 요청 시 상세 안내 부족으로 재보완/미보완 반복</li>
+              <li>OB 요청 증가 → 응대율 하락 및 고객 이탈 위험</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Action</div>
+            <ul>
+              <li>보완사유별 상세 안내 메시지 추가 및 발송 프로세스 정립</li>
+              <li>보완서류 예시를 네거티브 → 포지티브 규제로 변경</li>
+              <li>송금자명 변경 기능 배포 등 기능 개선 협업</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Result</div>
+            <ul>
+              <li><b class="danger">OB 요청 69.3% 감소</b> (329건 → 101건, ▼228건)</li>
+              <li>운영 리소스 확보 및 응대율 KPI 방어에 기여</li>
+            </ul>
+          </div>
+
+          <div class="metric-box red">
+            <div class="metric-title">핵심 지표 (Key Metric)</div>
+            <div class="metric-value"><span class="danger">69.3%</span> 감소</div>
+            <div class="metric-sub">
+              시행 전후 3개월 비교 기준<br/>
+              (6~8월: 329건 → 9~11월: 101건)
+            </div>
+
+            <div class="quote">
+              단순 신청건 감소(23.4%)보다 OB 감소율(69.3%)이 더 커 개선 효과가 명확했습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 06. Case Study #2</div>
+          <div class="pill blue">운영 자산화</div>
+        </div>
+
+        <h2>상담사 생산성 평준화 및 러닝커브 단축</h2>
+        <div class="subtitle">개인 역량 의존도를 낮추고 운영 안정성을 강화했습니다.</div>
+
+        <div class="case-layout">
+          <div class="card">
+            <div class="card-title">Problem</div>
+            <ul>
+              <li>특정 상담사 생산성 편중 → 부재 시 응대율 하락 및 품질 편차</li>
+              <li>상담사 숙련도 차이로 운영 리스크 발생</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Action</div>
+            <ul>
+              <li>서비스별 스크립트/FAQ 작성 및 Zendesk 매크로 최신화</li>
+              <li>신규 서비스/정책 변경 시 즉시 지식자산화</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Result</div>
+            <ul>
+              <li>상담사 생산성 점유율 편차 <b>2.5% 이내</b> 수렴</li>
+              <li>운영 안정성 강화 및 러닝커브 단축</li>
+            </ul>
+          </div>
+
+          <div class="metric-box">
+            <div class="metric-title">핵심 지표 (Key Metric)</div>
+            <div class="metric-value">2.5% 이내</div>
+            <div class="metric-sub">
+              생산성 점유율 범위: 24.1% ~ 26.3%<br/>
+              (2025년 11월 기준)
+            </div>
+
+            <div class="quote">
+              운영 자산화를 통해 특정 인원 의존 구조를 제거했습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 07. Case Study #3</div>
+          <div class="pill amber">해지방어</div>
+        </div>
+
+        <h2>해지방어 체계 구축 및 운영</h2>
+        <div class="subtitle">스크립트 자산화 및 운영 체계 구축으로 해지방어 활동을 증가시켰습니다.</div>
+
+        <div class="case-layout">
+          <div class="card">
+            <div class="card-title">Problem</div>
+            <ul>
+              <li>리텐션 스크립트/온보딩 부재로 시도 및 성공률이 낮은 구조</li>
+              <li>시스템이 아닌 개인 역량에 의존하는 리텐션 운영 방식</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Action</div>
+            <ul>
+              <li>해지방어 스크립트 작성 및 지식자산화</li>
+              <li>성공사례 공유 및 팀 리마인드 운영</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Result</div>
+            <ul>
+              <li>2분기 대비 4분기 해지방어 활동 <b>207.9% 증가</b></li>
+              <li>팀 단위 해지방어 문화 정착</li>
+            </ul>
+          </div>
+
+          <div class="metric-box amber">
+            <div class="metric-title">핵심 지표 (Key Metric)</div>
+            <div class="metric-value">207.9% 증가</div>
+            <div class="metric-sub">
+              2025 2분기: 55건 → 2025 4분기: 204건
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="chartRetention"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 08. Case Study #4</div>
+          <div class="pill green">FCR 개선</div>
+        </div>
+
+        <h2>앱–POS 연동 가이드 개선</h2>
+        <div class="subtitle">고객 self-serve 강화를 통해 반복 문의를 감소시키고 FCR을 상승시켰습니다.</div>
+
+        <div class="case-layout">
+          <div class="card">
+            <div class="card-title">Problem</div>
+            <ul>
+              <li>앱–POS 연동 가이드 노후화로 설치 실패 및 반복 문의 발생</li>
+              <li>신규 상담사 안내 기반 FCR 약 50% 수준</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Action</div>
+            <ul>
+              <li>고객 여정 기반 실패 지점 분석 후 개선 필요성 발의</li>
+              <li>HTML 기반 신규 가이드 자체 제작 및 배포</li>
+              <li>체크리스트 기반 연결 프로세스 표준화 및 스크립트 제작</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Result</div>
+            <ul>
+              <li>FCR <b>50% → 70%</b> 상승</li>
+              <li>반복 문의 감소 및 내부 해결 구조 강화</li>
+            </ul>
+
+            <div class="chart-wrap">
+              <canvas id="chartFCR"></canvas>
+            </div>
+
+            <div style="margin-top:14px;">
+              <a class="btn" target="_blank" href="https://cashnote.kr/%ED%8F%AC%EC%8A%A4-%EC%97%B0%EA%B2%B0-%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%95%9C%EB%88%88%EC%97%90-%EB%B3%B4%EA%B8%B0/?utm_source=landing_organic&landing_session_id=19dde5fd3a1c45-0d5a8f900be5b28-26061e51-1fa400-19dde5fd3a21562">
+                <span class="dot"></span> POS 연결 가이드 (제작 페이지) 보기
+              </a>
+            </div>
+          </div>
+
+          <div class="metric-box green">
+            <div class="metric-title">핵심 지표 (Key Metric)</div>
+            <div class="metric-value">50% → 70%</div>
+            <div class="metric-sub">
+              연동 가이드 개선 이후 FCR 20%p 상승
+            </div>
+
+            <div class="quote">
+              고객이 스스로 해결할 수 있도록 안내 구조를 개편했습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 09. Case Study #5</div>
+          <div class="pill blue">VOC Report</div>
+        </div>
+
+        <h2>VOC 리포트 재구축 (고객 발화 기반 CX 리포트 발행)</h2>
+        <div class="subtitle">고객 의견이 휘발되지 않고 개선 의사결정으로 연결되는 구조를 구축했습니다.</div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-title">Problem</div>
+            <ul>
+              <li>기존 VOC 리포트는 수치 중심 → 페인포인트 전달력 부족</li>
+              <li>고객 의견이 개선 논의로 연결되지 않고 휘발</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Action</div>
+            <ul>
+              <li>실사용 고객 발화 기반 페인포인트 수집</li>
+              <li>기능적/감정적 페인포인트로 구분 및 구조화</li>
+              <li>신청건/재이용율/문의유형 변화 기반 개선안 포함</li>
+              <li>스쿼드 전달 및 개선 논의 구조 구축</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Result & Impact</div>
+            <ul>
+              <li>카드결제서비스 출시 1주년 CX 리포트 발행</li>
+              <li>VOC 기반 개선 문화 및 후속 관리 체계 기반 확보</li>
+              <li>고객 불편 → 개선 의사결정으로 연결되는 레퍼런스 구축</li>
+            </ul>
+
+            <div class="quote">
+              고객이탈 방지 관점에서, VOC는 가장 강력한 개선 자산입니다.
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          * 리포트에는 고객이 언급한 기능적/감정적 페인포인트 및 개선 요청사항 포함
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 10. Case Study #6</div>
+          <div class="pill red">Risk & Cost</div>
+        </div>
+
+        <h2>리스크 및 민원 관리 / 비용 절감</h2>
+        <div class="subtitle">
+          모든 구성원이 동일하게 안내할 수 있는 시스템을 확립하고, 불필요한 비용 발생을 방지했습니다.
+        </div>
+
+        <div class="case-layout">
+          <div class="card">
+            <div class="card-title">Problem</div>
+            <ul>
+              <li>마케팅 수신거부는 개인정보 리스크가 높고 누락 시 강성 민원 발생 가능</li>
+              <li>환불/상품권 지급 정책 미표준화로 비용 발생</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Action</div>
+            <ul>
+              <li>디타게팅 시트 운영 및 누락 방지 프로세스 관리</li>
+              <li>기관 민원 및 강성 민원 소명 대응</li>
+              <li>환불 방어 스크립트 및 케이스별 가이드 정비</li>
+            </ul>
+
+            <div class="card-title" style="margin-top:14px;">Result</div>
+            <ul>
+              <li>수신거부 요청 <b>726건 처리</b> / 재민원 <b>0건</b></li>
+              <li>상품권 지급액 <b class="danger">18.1% 절감</b> (▼254,600원)</li>
+            </ul>
+
+            <div class="chart-wrap">
+              <canvas id="chartGift"></canvas>
+            </div>
+          </div>
+
+          <div class="metric-box red">
+            <div class="metric-title">핵심 지표 (Key Metric)</div>
+            <div class="metric-value"><span class="danger">18.1%</span> 절감</div>
+            <div class="metric-sub">
+              CS목적 상품권 지급 비용 감소<br/>
+              (2024: 1,406,400원 → 2025: 1,151,800원)
+            </div>
+
+            <div class="quote">
+              리스크 대응은 사후 처리보다, 운영 체계화로 예방하는 것이 중요합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12 -->
+    <section>
+      <div class="slide-wrap">
+        <div class="topbar">
+          <div class="badge"><span class="badge-dot"></span> 11. Closing</div>
+        </div>
+
+        <h2>제가 합류하면 제공할 수 있는 가치</h2>
+        <div class="subtitle">
+          CX를 운영 효율과 서비스 성장에 기여하는 조직으로 만들 수 있습니다.
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card-title">1) 운영 효율화 기반 CX 개선 <span style="color:var(--muted);font-weight:800;">(Operational Excellence)</span></div>
+            <ul>
+              <li>반복 문의 제거, OB 감소, FCR 개선</li>
+              <li>운영 리소스 최적화 및 KPI 방어</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">2) VOC 기반 의사결정 지원 <span style="color:var(--muted);font-weight:800;">(VOC-driven)</span></div>
+            <ul>
+              <li>고객 발화 기반 인사이트 도출</li>
+              <li>개선안 제안 및 후속 성과 검증</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">3) 상담 품질 표준화 및 자산화 <span style="color:var(--muted);font-weight:800;">(Standardization)</span></div>
+            <ul>
+              <li>Zendesk 기반 FAQ/매크로/스크립트 운영</li>
+              <li>러닝커브 단축 및 생산성 평준화</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">4) 리스크 예방형 CX 관리 <span style="color:var(--muted);font-weight:800;">(Risk Management)</span></div>
+            <ul>
+              <li>개인정보/기관 민원 대응</li>
+              <li>비용 절감 및 정책 표준화</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="closing">
+          CX를 비용이 발생하는 조직이 아닌, 운영 효율과 서비스 성장에 기여하는 개선 조직으로 만들겠습니다.
+        </div>
+
+        <div class="footer-note">
+          감사합니다. (Contact: 이메일/전화번호 기입 가능)
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    transition: "fade",
+    backgroundTransition: "fade",
+    controls: true,
+    progress: true,
+    center: false
+  });
+
+  function createCharts(){
+    Chart.defaults.font.family = "Pretendard, Malgun Gothic, system-ui, sans-serif";
+    Chart.defaults.color = "#12203D";
+
+    const commonBarStyle = {
+      borderRadius: 12,
+      borderSkipped: false,
+      barThickness: 46,
+      categoryPercentage: 0.65,
+      barPercentage: 0.9
+    };
+
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          labels: {
+            boxWidth: 14,
+            boxHeight: 14,
+            font: { weight: "800" }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: {
+            font: { weight: "800" }
+          },
+          border: { display: false }
+        },
+        y: {
+          grid: { display: false },   // 눈금선 제거
+          ticks: {
+            display: true,            // 좌측 값 표시
+            font: { weight: "900" }
+          },
+          border: { display: false }
+        }
+      }
+    };
+
+    // Slide 8 - Retention (2분기/4분기)
+    const ctxRetention = document.getElementById("chartRetention");
+    if(ctxRetention){
+      new Chart(ctxRetention, {
+        type: "bar",
+        data: {
+          labels: ["2분기", "4분기"],
+          datasets: [{
+            label: "해지방어 활동 건수",
+            data: [55, 204],
+            ...commonBarStyle
+          }]
+        },
+        options: {
+          ...commonOptions
+        }
+      });
+    }
+
+    // Slide 9 - FCR
+    const ctxFCR = document.getElementById("chartFCR");
+    if(ctxFCR){
+      new Chart(ctxFCR, {
+        type: "bar",
+        data: {
+          labels: ["개선 전", "개선 후"],
+          datasets: [{
+            label: "FCR (%)",
+            data: [50, 70],
+            ...commonBarStyle
+          }]
+        },
+        options: {
+          ...commonOptions
+        }
+      });
+    }
+
+    // Slide 11 - Gift cost
+    const ctxGift = document.getElementById("chartGift");
+    if(ctxGift){
+      new Chart(ctxGift, {
+        type: "bar",
+        data: {
+          labels: ["2024", "2025"],
+          datasets: [{
+            label: "CS목적 상품권 지급 비용 (원)",
+            data: [1406400, 1151800],
+            ...commonBarStyle
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              labels: {
+                boxWidth: 14,
+                boxHeight: 14,
+                font: { weight: "800" }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context){
+                  return context.dataset.label + ": " + context.parsed.y.toLocaleString() + "원";
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { weight: "800" }
+              },
+              border: { display: false }
+            },
+            y: {
+              min: 0,
+              max: 2000000,
+              grid: { display: false },
+              border: { display: false },
+              ticks: {
+                callback: function(value){
+                  if(value === 0) return "0";
+                  if(value === 1000000) return "100만원";
+                  if(value === 2000000) return "200만원";
+                  return "";
+                },
+                font: { weight: "900" }
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  window.addEventListener("load", () => {
+    setTimeout(createCharts, 400);
+  });
+</script>
+
+</body>
+</html>
